@@ -1,19 +1,27 @@
 import { SITE_DATA } from "./data.js";
+import { initNavigation } from "./nav.js";
 import { getRoute, onRouteChange } from "./router.js";
 import { createEl, safeUrl } from "./utils.js";
 
 const main = document.getElementById("main-content");
 
-function setActiveNav(routePath) {
-  document.querySelectorAll(".nav-list a").forEach((a) => {
-    const target = a.getAttribute("href").replace(/^#/, "") || "/";
-    const match =
-      target === "/" ? routePath === "/" : routePath.startsWith(target);
-    if (match) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
-}
+const navigation = initNavigation({
+  onSearch(query) {
+    // Placeholder until search route rendering is implemented.
+    window.location.hash = `#/buscar?q=${encodeURIComponent(query)}`;
+  },
+  onLanguageChange(lang) {
+    // Placeholder until i18n dictionary binding is implemented.
+    document.documentElement.setAttribute("data-lang", lang);
+  },
+});
 
+/**
+ * Render the single-post detail view or fallback notice.
+ *
+ * @param {string} slug
+ * @returns {HTMLElement[]}
+ */
 function renderPostDetail(slug) {
   const post = SITE_DATA.posts.find((p) => p.slug === slug);
   if (!post) {
@@ -34,6 +42,12 @@ function renderPostDetail(slug) {
   ];
 }
 
+/**
+ * Build DOM nodes for the requested SPA route.
+ *
+ * @param {{ path: string, parts: string[] }} route
+ * @returns {HTMLElement[]}
+ */
 function buildRouteNodes(route) {
   if (route.path === "/") {
     return [
@@ -96,8 +110,14 @@ function buildRouteNodes(route) {
   ];
 }
 
+/**
+ * Synchronise navigation state and mount route content.
+ *
+ * @param {{ path: string, parts: string[] }} route
+ */
 function render(route) {
-  setActiveNav(route.path);
+  navigation.setActiveRoute(route.path);
+  if (!main) return;
   main.replaceChildren(...buildRouteNodes(route));
 }
 
