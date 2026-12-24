@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Franschinella.github.io/fea-official/sitemap.xml

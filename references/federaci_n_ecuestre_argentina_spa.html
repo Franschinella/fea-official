@@ -1,0 +1,2880 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Federación Ecuestre Argentina — Portal Oficial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ======================================================================
+       Design Tokens & Global Reset
+       ====================================================================== */
+      :root {
+        --navy: #00224d;
+        --navy-dark: #001836;
+        --beige: #eae5d9;
+        --beige-soft: #f3f0e8;
+        --electric: #1e6bff;
+        --electric-alt: #2d68ff;
+        --surface-1: #e2e2e2;
+        --surface-2: #d4d4d4;
+        --surface-white: #ffffff;
+        --text-dark: #111827;
+        --text-muted: #4b5563;
+        --danger: #dc2626;
+        --danger-dark: #7f1d1d;
+        --green: #00b853;
+        --green-dark: #006837;
+        --purple: #9c27b0;
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+        --radius-xl: 28px;
+        --shadow-sm: 0 2px 8px rgba(0, 34, 77, 0.06);
+        --shadow-md: 0 8px 24px rgba(0, 34, 77, 0.1);
+        --shadow-lg: 0 16px 40px rgba(0, 34, 77, 0.14);
+        --transition: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: #f7f7f5;
+        color: var(--text-dark);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+        font-size: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--electric);
+        outline-offset: 2px;
+      }
+
+      /* ======================================================================
+       Global Sticky Navigation Bar (Navegador.png)
+       ====================================================================== */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .navbar-inner {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0.65rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+
+      .brand-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem;
+        border-radius: var(--radius-sm);
+        transition: transform var(--transition);
+      }
+
+      .brand-btn:hover {
+        transform: scale(1.04);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-item {
+        position: relative;
+      }
+
+      .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        transition:
+          background var(--transition),
+          color var(--transition);
+      }
+
+      .nav-pill.dropdown-trigger {
+        background-color: var(--beige);
+        color: #374151;
+      }
+
+      .nav-pill.dropdown-trigger:hover,
+      .nav-item.open > .nav-pill.dropdown-trigger,
+      .nav-pill.active {
+        background-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .nav-pill.direct-link:hover,
+      .nav-pill.direct-link.active {
+        background-color: var(--beige);
+        color: var(--navy);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        background-color: var(--surface-2);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        padding: 0.35rem 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: all var(--transition);
+        z-index: 1050;
+        border: 1px solid #c6c6c6;
+      }
+
+      .nav-item.open .dropdown-menu,
+      .nav-item:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-menu button,
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #1f2937;
+        transition:
+          background var(--transition),
+          color var(--transition);
+      }
+
+      .dropdown-menu button:hover,
+      .dropdown-menu a:hover,
+      .dropdown-menu button.active-sub {
+        background-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .global-search {
+        display: flex;
+        align-items: center;
+        background: var(--beige);
+        border-radius: var(--radius-sm);
+        padding: 0.35rem 0.7rem;
+        gap: 0.4rem;
+        width: 190px;
+        transition:
+          width var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .global-search:focus-within {
+        width: 230px;
+        box-shadow: 0 0 0 2px var(--electric);
+      }
+
+      .global-search input {
+        border: none;
+        background: transparent;
+        width: 100%;
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        outline: none;
+      }
+
+      .flag-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .profile-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--text-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: var(--text-dark);
+        transition: all var(--transition);
+      }
+
+      .profile-btn:hover,
+      .profile-btn.active {
+        background: var(--electric);
+        border-color: var(--electric);
+        color: #ffffff;
+      }
+
+      /* ======================================================================
+       Main Viewport Container
+       ====================================================================== */
+      .spa-main {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+        min-height: calc(100vh - 76px);
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Common Section Banner (Miembros, Federados, Noticias, Certificaciones) */
+      .hero-banner {
+        background: linear-gradient(
+          110deg,
+          var(--navy) 0%,
+          #003575 60%,
+          #00224d 100%
+        );
+        color: #ffffff;
+        border-radius: var(--radius-md);
+        padding: 1.75rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-banner::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(
+          circle,
+          rgba(30, 107, 255, 0.28) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-banner-title h1 {
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 800;
+        font-style: italic;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .hero-banner-title p {
+        font-size: 0.95rem;
+        color: #e5e7eb;
+        margin-top: 0.35rem;
+        max-width: 480px;
+      }
+
+      .banner-filters {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+      }
+
+      .filter-control {
+        background: var(--beige);
+        color: var(--text-dark);
+        border: 1px solid #cfc9bc;
+        border-radius: var(--radius-sm);
+        padding: 0.6rem 0.9rem;
+        font-size: 0.92rem;
+        font-weight: 500;
+        min-width: 170px;
+        outline: none;
+      }
+
+      .filter-control:focus {
+        box-shadow: 0 0 0 2px var(--electric);
+      }
+
+      .section-heading-bar {
+        background: var(--beige);
+        color: var(--text-dark);
+        font-size: 1.45rem;
+        font-weight: 800;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+      }
+
+      .editorial-h3 {
+        color: var(--navy);
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin: 1.1rem 0 0.45rem;
+      }
+
+      .editorial-p {
+        font-size: 0.94rem;
+        color: #1f2937;
+        margin-bottom: 0.65rem;
+        line-height: 1.6;
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .page-btn {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 0.6rem;
+        border-radius: 6px;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: transparent;
+        transition: all var(--transition);
+      }
+
+      .page-btn:hover:not(:disabled) {
+        background: var(--surface-1);
+        color: var(--text-dark);
+      }
+
+      .page-btn.active {
+        background: var(--beige);
+        color: var(--text-dark);
+        font-weight: 800;
+      }
+
+      .page-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .page-arrow {
+        background: var(--beige);
+        color: var(--text-dark);
+      }
+
+      /* Shared Event Card (Navy) */
+      .event-card-navy {
+        background: var(--navy);
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 1.25rem 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 1.15rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .event-time-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1.15;
+        min-width: 38px;
+        color: #e5e7eb;
+      }
+
+      .event-time-line {
+        width: 1px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.5);
+        margin: 0.25rem 0;
+      }
+
+      .event-details h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0.35rem;
+      }
+
+      .event-details p {
+        font-size: 0.84rem;
+        color: #d1d5db;
+      }
+
+      /* Shared Featured News Card */
+      .news-featured-card {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.25rem;
+        color: #ffffff;
+        background: linear-gradient(135deg, #5c3d2e 0%, #2b1a12 100%);
+        box-shadow: var(--shadow-md);
+      }
+
+      .news-featured-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.88) 0%,
+          rgba(0, 0, 0, 0.2) 65%,
+          transparent 100%
+        );
+        z-index: 1;
+      }
+
+      .news-featured-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .badge-pill {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-right: 0.3rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .badge-orange {
+        background: #f97316;
+        color: #ffffff;
+      }
+      .badge-yellow {
+        background: #facc15;
+        color: #111827;
+      }
+
+      /* ======================================================================
+       View 1: Institucional
+       ====================================================================== */
+      .institucional-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .bento-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9rem;
+      }
+
+      .bento-card {
+        border-radius: var(--radius-md);
+        padding: 1.15rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .span-2 {
+        grid-column: span 2;
+      }
+
+      .authorities-card {
+        background: var(--electric);
+        color: #ffffff;
+        border-radius: var(--radius-md);
+        padding: 1.1rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        text-align: center;
+      }
+
+      .authority-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #0b192c;
+        margin: 0 auto 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* ======================================================================
+       View 2: Calendario
+       ====================================================================== */
+      .calendar-layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .calendar-card {
+        background: var(--beige);
+        border-radius: var(--radius-xl);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .calendar-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      .calendar-header .cal-year {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .calendar-header .cal-month {
+        font-size: 2.1rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .cal-nav-btns {
+        display: flex;
+        gap: 0.45rem;
+      }
+
+      .cal-nav-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(0, 34, 77, 0.08);
+        color: var(--navy);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cal-nav-btn:hover {
+        background: var(--navy);
+        color: #ffffff;
+      }
+
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        row-gap: 0.65rem;
+        text-align: center;
+      }
+
+      .cal-weekday {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        padding-bottom: 0.5rem;
+      }
+
+      .cal-day {
+        position: relative;
+        height: 46px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.15s ease;
+      }
+
+      .cal-day.sunday {
+        color: var(--text-muted);
+      }
+
+      .cal-day.in-range {
+        background: #7a7a7a;
+        color: #ffffff;
+      }
+
+      .cal-day.range-start {
+        border-radius: 50% 0 0 50%;
+        background: #4b4b4b;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .cal-day.range-end {
+        border-radius: 0 50% 50% 0;
+        background: #4b4b4b;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .cal-day.selected-day:not(.in-range):not(.range-start):not(.range-end) {
+        border-radius: 50%;
+        background: var(--navy);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .cal-dot {
+        position: absolute;
+        bottom: 4px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .cal-dot.blue {
+        background: var(--electric);
+      }
+      .cal-dot.red {
+        background: var(--danger-dark);
+      }
+
+      .stacked-cards {
+        margin-top: 1.5rem;
+        position: relative;
+        padding-top: 4.5rem;
+      }
+
+      .stacked-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 110px;
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        transition: transform var(--transition);
+        padding: 0.75rem 1.25rem;
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .stacked-layer:hover {
+        transform: translateY(-6px);
+      }
+      .layer-1 {
+        top: 0;
+        background: var(--beige);
+        color: var(--text-dark);
+      }
+      .layer-2 {
+        top: 22px;
+        background: var(--navy);
+      }
+      .layer-3 {
+        top: 44px;
+        background: var(--danger);
+      }
+      .layer-4 {
+        position: relative;
+        height: auto;
+        min-height: 120px;
+        background: var(--electric-alt);
+        padding: 1.25rem 1.4rem;
+        border-radius: var(--radius-lg);
+        color: #ffffff;
+        box-shadow: var(--shadow-md);
+      }
+
+      /* ======================================================================
+       View 3: Disciplinas
+       ====================================================================== */
+      .disciplinas-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 0.95fr 1.2fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      .salto-hero {
+        background: var(--electric);
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+
+      .salto-hero h2 {
+        font-size: 2.3rem;
+        font-weight: 800;
+        font-style: italic;
+        text-align: right;
+      }
+
+      .reglamentos-card {
+        background: var(--navy);
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 1.4rem;
+        margin-top: 1rem;
+      }
+
+      .reglamento-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #4b5563;
+        color: #ffffff;
+        padding: 0.7rem 0.9rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.84rem;
+        margin-top: 0.65rem;
+        gap: 0.65rem;
+        transition: background var(--transition);
+      }
+
+      .reglamento-item:hover {
+        background: var(--electric);
+      }
+
+      .ranking-card {
+        background: #000000;
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 1.25rem;
+      }
+
+      .ranking-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .ranking-row:last-child {
+        border-bottom: none;
+      }
+
+      /* ======================================================================
+       View 4: Certificaciones Profesionales
+       ====================================================================== */
+      .cert-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.85rem;
+      }
+
+      .course-card {
+        background: var(--surface-2);
+        border-radius: var(--radius-sm);
+        min-height: 112px;
+        padding: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        border: 2px solid transparent;
+        transition: all var(--transition);
+      }
+
+      .course-card:hover {
+        background: var(--beige);
+      }
+
+      .course-card.selected {
+        background: var(--navy);
+        color: #ffffff;
+        border-color: var(--electric);
+      }
+
+      .cert-badges {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin: 1rem 0 1.25rem;
+      }
+
+      .cert-badge {
+        background: var(--beige);
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+      }
+
+      .btn-primary-blue {
+        background: var(--electric);
+        color: #ffffff;
+        font-weight: 700;
+        padding: 0.55rem 1.25rem;
+        border-radius: 6px;
+        transition: background var(--transition);
+      }
+
+      .btn-primary-blue:hover {
+        background: var(--navy);
+      }
+
+      .year-tabs {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .year-tab {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--navy);
+        padding: 0.35rem 0.85rem;
+        border-radius: 6px;
+        transition: all var(--transition);
+      }
+
+      .year-tab.active {
+        background: var(--navy);
+        color: #ffffff;
+      }
+
+      .cert-detail-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 1.75rem;
+        align-items: start;
+      }
+
+      .important-box {
+        background: var(--beige);
+        border-radius: var(--radius-sm);
+        padding: 1.25rem;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+      }
+
+      /* ======================================================================
+       View 5: Área Veterinaria
+       ====================================================================== */
+      .vet-grid {
+        display: grid;
+        grid-template-columns: 310px 1fr 270px;
+        gap: 1.5rem;
+        align-items: stretch;
+      }
+
+      .phone-mockup {
+        background: var(--purple);
+        border: 10px solid #1f2937;
+        border-radius: 36px;
+        padding: 1.75rem 1.15rem;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.7rem;
+        position: relative;
+        box-shadow: var(--shadow-lg);
+        min-height: 410px;
+      }
+
+      .phone-notch {
+        position: absolute;
+        top: 10px;
+        width: 72px;
+        height: 18px;
+        background: #1f2937;
+        border-radius: 999px;
+      }
+
+      .vet-tag {
+        padding: 0.35rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        width: 100%;
+      }
+
+      .vet-download-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+        margin-top: 0.75rem;
+      }
+
+      .senasa-banner {
+        background: var(--beige);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      /* ======================================================================
+       Views 6 & 7: Miembros Oficiales & Federados Directories
+       ====================================================================== */
+      .directory-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .dir-card {
+        background: var(--surface-2);
+        border-radius: var(--radius-sm);
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .dir-media {
+        background: var(--beige);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--text-muted);
+        min-height: 110px;
+        text-align: center;
+        padding: 0.5rem;
+      }
+
+      .dir-fields {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+      }
+
+      .dir-field {
+        background: var(--beige);
+        border-radius: 6px;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.88rem;
+      }
+
+      .dir-field strong {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--text-muted);
+        margin-bottom: 0.1rem;
+      }
+
+      .dir-field.full-row {
+        grid-column: span 3;
+      }
+
+      /* ======================================================================
+       View 8: Noticias
+       ====================================================================== */
+      .noticias-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+      }
+
+      .noticia-card-placeholder {
+        background: var(--surface-1);
+        border-radius: var(--radius-md);
+        min-height: 260px;
+        padding: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid #d1d5db;
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .noticia-card-placeholder:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* ======================================================================
+       View 9: Dashboard Usuario
+       ====================================================================== */
+      .dashboard-shell {
+        background: #ff944d;
+        border-radius: var(--radius-xl);
+        padding: 1.75rem;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .pagos-card {
+        background: var(--beige);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .pagos-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .pagos-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .pie-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--navy);
+        cursor: pointer;
+      }
+
+      .legend-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+
+      .msg-badge-btn {
+        position: relative;
+        width: 68px;
+        height: 68px;
+        border-radius: var(--radius-md);
+        background: var(--electric);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .msg-dot {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 3px solid #ff944d;
+      }
+
+      .track-card {
+        background: #000000;
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.15rem;
+        margin-top: 1rem;
+      }
+
+      .track-progress-box {
+        background: linear-gradient(135deg, #001b44 0%, #0057e7 100%);
+        border-radius: var(--radius-md);
+        padding: 2.5rem 1rem;
+        text-align: center;
+        font-size: 3.4rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      /* ======================================================================
+       Modal & Toast
+       ====================================================================== */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 24, 54, 0.65);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 1rem;
+      }
+
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal-box {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        max-width: 520px;
+        width: 100%;
+        padding: 1.75rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .modal-box h3 {
+        color: var(--navy);
+        font-size: 1.35rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: var(--navy);
+        color: #ffffff;
+        padding: 0.85rem 1.35rem;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        font-size: 0.92rem;
+        font-weight: 600;
+        transform: translateY(120px);
+        opacity: 0;
+        transition: all 0.25s ease;
+        z-index: 3000;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* ======================================================================
+       Responsive Breakpoints
+       ====================================================================== */
+      @media (max-width: 1120px) {
+        .disciplinas-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .noticias-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .vet-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .institucional-grid,
+        .calendar-layout,
+        .cert-top-grid,
+        .cert-detail-grid,
+        .dashboard-shell,
+        .vet-grid,
+        .disciplinas-grid {
+          grid-template-columns: 1fr;
+        }
+        .noticias-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .dir-card {
+          grid-template-columns: 1fr;
+        }
+        .dir-fields {
+          grid-template-columns: 1fr;
+        }
+        .dir-field.full-row {
+          grid-column: span 1;
+        }
+        .courses-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .authorities-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .noticias-grid {
+          grid-template-columns: 1fr;
+        }
+        .global-search {
+          width: 100%;
+        }
+        .nav-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Global Sticky Navigation Bar -->
+    <header class="navbar" role="banner">
+      <div class="navbar-inner">
+        <button
+          class="brand-btn"
+          data-route="#/institucional"
+          aria-label="Ir a Institucional - Federación Ecuestre Argentina"
+        >
+          <svg
+            width="42"
+            height="42"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 14C12 10 15 8 19 8H45C49 8 52 10 52 14V32C52 46 32 56 32 56C32 56 12 46 12 32V14Z"
+              fill="#00224D"
+            />
+            <path
+              d="M22 44V28C22 21 28 16 36 16C39 16 41 18 42 20L46 24L41 27C41 32 39 36 36 39L38 44H22Z"
+              fill="#EAE5D9"
+            />
+            <circle cx="36" cy="22" r="1.8" fill="#00224D" />
+            <text
+              x="32"
+              y="51"
+              text-anchor="middle"
+              fill="#1E6BFF"
+              font-size="8"
+              font-weight="900"
+              font-family="Inter, sans-serif"
+            >
+              FEA
+            </text>
+          </svg>
+        </button>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <div class="nav-item" data-dropdown>
+            <button class="nav-pill dropdown-trigger" aria-expanded="false">
+              F. E. A. ▾
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <button data-route="#/institucional">Institucional</button>
+              <button data-route="#/miembros">Miembros Oficiales</button>
+              <button data-route="#/certificaciones">
+                Certificaciones Profesionales
+              </button>
+              <button data-route="#/veterinario">Área Veterinaria</button>
+            </div>
+          </div>
+
+          <button class="nav-pill direct-link" data-route="#/calendario">
+            Calendario
+          </button>
+
+          <div class="nav-item" data-dropdown>
+            <button class="nav-pill dropdown-trigger" aria-expanded="false">
+              Disciplinas ▾
+            </button>
+            <div class="dropdown-menu" role="menu" id="disciplinas-dropdown">
+              <button data-discipline="Salto" class="active-sub">Salto</button>
+              <button data-discipline="Adiestramiento">Adiestramiento</button>
+              <button data-discipline="Atalajes">Atalajes</button>
+              <button data-discipline="Concurso Completo">
+                Concurso Completo
+              </button>
+              <button data-discipline="Endurance">Endurance</button>
+              <button data-discipline="Para-Ecuestre">Para-Ecuestre</button>
+              <button data-discipline="Polo">Polo</button>
+              <button data-discipline="Volteo">Volteo</button>
+            </div>
+          </div>
+
+          <div class="nav-item" data-dropdown>
+            <button class="nav-pill dropdown-trigger" aria-expanded="false">
+              Deportistas ▾
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <button data-route="#/federados">Federados</button>
+              <button data-route="#/dashboard">Dashboard Usuario</button>
+            </div>
+          </div>
+
+          <button class="nav-pill direct-link" data-route="#/noticias">
+            Noticias
+          </button>
+        </nav>
+
+        <div class="nav-actions">
+          <form class="global-search" id="global-search-form" role="search">
+            <input
+              type="search"
+              id="global-search-input"
+              placeholder="Buscar"
+              aria-label="Buscar en el portal"
+            />
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#4B5563"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </form>
+
+          <div
+            class="flag-badge"
+            title="Idioma: Español (ES)"
+            aria-label="Español"
+          >
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="8" fill="#AA151B" />
+              <rect y="8" width="32" height="16" fill="#F1BF00" />
+              <rect y="24" width="32" height="8" fill="#AA151B" />
+            </svg>
+          </div>
+
+          <button
+            class="profile-btn"
+            data-route="#/dashboard"
+            aria-label="Abrir Dashboard Usuario"
+            title="Dashboard Usuario"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main SPA View Outlet -->
+    <main id="app" class="spa-main" role="main" aria-live="polite"></main>
+
+    <!-- Reusable Modal -->
+    <div
+      class="modal-overlay"
+      id="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-box">
+        <h3 id="modal-title">Formulario Veterinario</h3>
+        <div id="modal-body"></div>
+        <div
+          style="
+            margin-top: 1.25rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+          "
+        >
+          <button class="cert-badge" id="modal-close-btn">Cerrar</button>
+          <button class="btn-primary-blue" id="modal-submit-btn">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /**
+       * Deterministic client-side state and mock dataset for the F.E.A. SPA.
+       */
+      const STATE = {
+        route: "#/institucional",
+        selectedDiscipline: "Salto",
+        calendarYear: 2025,
+        calendarMonth: 9, // Zero-indexed: 9 = Octubre
+        selectedDay: 3,
+        activeEventIdx: 0,
+        selectedCourseIdx: 0,
+        selectedCertYear: 1,
+        miembrosPage: 1,
+        federadosPage: 1,
+        noticiasPage: 1,
+        itemsPerPage: 2,
+      };
+
+      const MONTHS_ES = [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+
+      const EVENTS_DATA = [
+        {
+          dayRange: "3 - 9 Octubre 2025",
+          start: "07:00",
+          end: "18:30",
+          title: "COPA DE VERANO “GENERAL PUEYRREDÓN”",
+          description:
+            "Primer día de concurso (80 cm - 1.10 cm) para categoría junior, segunda y amateur.",
+          color: "#00224D",
+        },
+        {
+          dayRange: "6 Octubre 2025",
+          start: "09:00",
+          end: "16:00",
+          title: "CLÍNICA TÉCNICA DE SALTO FEA",
+          description:
+            "Jornada de perfeccionamiento con jueces nacionales en pista principal.",
+          color: "#1E6BFF",
+        },
+        {
+          dayRange: "7 Octubre 2025",
+          start: "08:30",
+          end: "17:30",
+          title: "INSPECCIÓN VETERINARIA OBLIGATORIA",
+          description:
+            "Control sanitario FEI HorseApp y verificación de pasaportes equinos.",
+          color: "#DC2626",
+        },
+        {
+          dayRange: "19 Octubre 2025",
+          start: "10:00",
+          end: "19:00",
+          title: "TORNEO METROPOLITANO DE PRIMAVERA",
+          description:
+            "Pruebas clasificatorias para el Campeonato Nacional de Saltos Hípicos.",
+          color: "#EAE5D9",
+        },
+      ];
+
+      const RANKING_DATA = [
+        {
+          name: "Victoria Ocampo",
+          category: "Primera",
+          event: "Copa de Verano",
+          medallas: 46,
+          pts: 12,
+        },
+        {
+          name: "Martín Dopazo",
+          category: "Primera",
+          event: "Derby 2025",
+          medallas: 52,
+          pts: 18,
+        },
+        {
+          name: "Lucía Fernández",
+          category: "Junior",
+          event: "Torneo Federal",
+          medallas: 38,
+          pts: 11,
+        },
+        {
+          name: "Mateo Álvarez",
+          category: "Amateur",
+          event: "Metropolitano",
+          medallas: 29,
+          pts: 9,
+        },
+        {
+          name: "Sofía Benítez",
+          category: "Young rider",
+          event: "Copa de Verano",
+          medallas: 41,
+          pts: 14,
+        },
+      ];
+
+      const COURSES_LIST = [
+        "Curso de Formación de Instructores de Salto",
+        "Curso de Formación de Instructores de Adiestramiento",
+        "Actualización 2024 - Oficiales e Instructores",
+        "Curso de Jurado de Salto",
+        "Curso de Diseñadores y Armadores",
+        "Curso de Asistente de Steward",
+        "Curso de Steward",
+        "Actualización 2024 - Jueces de Endurance",
+        "Examen - Actualización 2023",
+        "Curso de Jurado de Endurance",
+        "Curso de Jurado de Volteo",
+        "Recuperatorio CFI Módulo Base 2023",
+      ];
+
+      const CERT_YEARS = {
+        1: {
+          requisitos:
+            "No existen limitaciones de ninguna naturaleza para participar en el Primer año.",
+          modalidad: "Telemáticamente a distancia.",
+          modulo1:
+            "Objetivo: Incorporar y unificar conocimientos teóricos mediante la presentación de trabajos de investigación. Temario 1: Adiestramiento. Temario 2: Salto. Temario 3: Didáctica Hípica y Planeamiento Educativo. Cierre de Inscripción: 18 de marzo a las 10:00 hs. Valor: $50.000.- Anual a abonar en un solo pago al inicio del curso.",
+          modulo2:
+            "Objetivo: Aprobar vía plataforma zoom los siguientes Módulos: Temario 4: Volteo. Temario 5: Concurso Completo de Equitación (Prueba Completa). Temario 6: Endurance. Cierre de Inscripción: 18 de marzo a las 10:00 hs. Valor: $50.000.-",
+          clinicas:
+            "Clínica de Jurado 1: Cierre 18 de Marzo 10:00 hs; valor: $25.000. Clínica de Diseño 1: Cierre 18 de Marzo 10:00 hs; valor: $25.000. Clínica de Jurado 2: Cierre 29 de Julio 10:00 hs; valor: $25.000. Clínica de Diseño 2: Cierre 29 de Julio 10:00 hs; valor: $25.000.",
+        },
+        2: {
+          requisitos:
+            "Haber aprobado los Módulos Base (Adiestramiento, Salto y Didáctica) del Primer año.",
+          modalidad:
+            "Semipresencial con clínicas prácticas obligatorias en sede federal.",
+          modulo1:
+            "Objetivo: Profundizar la metodología de enseñanza en pista y evaluación de binomios en categorías formativas. Valor anual: $55.000.-",
+          modulo2:
+            "Objetivo: Prácticas supervisadas de armado de recorridos, reglamentación nacional vigente y bienestar animal.",
+          clinicas:
+            "Clínica Práctica de Pista 1 (Mayo) y Clínica de Reglamentación Internacional FEI (Septiembre).",
+        },
+        3: {
+          requisitos:
+            "Tener aprobados todos los módulos complementarios y las clínicas del Segundo año según Circular 17/2022.",
+          modalidad: "Presencial con examen final ante tribunal del IEAH.",
+          modulo1:
+            "Objetivo: Diseño integral de programas de entrenamiento anual y dirección técnica de escuelas hípicas federadas.",
+          modulo2:
+            "Objetivo: Presentación y defensa del trabajo final integrador ante docentes nacionales e internacionales.",
+          clinicas:
+            "Evaluación Final de Salto en Pista Central y Seminario de Ética Deportiva Ecuestre.",
+        },
+      };
+
+      const MIEMBROS_DATA = [
+        {
+          nombre: "Club Hípico Argentino",
+          entidad: "Club Hípico",
+          actividad: "Deporte",
+          descripcion:
+            "Institución deportiva fundada en 1909 dedicada al salto y adiestramiento.",
+          autoridad: "Dr. Carlos Méndez",
+          web: "clubhipico.org.ar",
+          contacto: "info@clubhipico.org.ar",
+        },
+        {
+          nombre: "Haras del Sur",
+          entidad: "Emprendimiento",
+          actividad: "Haras",
+          descripcion: "Cría selectiva de caballos de deporte Silla Argentino.",
+          autoridad: "Ing. Laura Rossi",
+          web: "harasdelsur.com.ar",
+          contacto: "contacto@harasdelsur.com.ar",
+        },
+        {
+          nombre: "Centro Equinoterapia Esperanza",
+          entidad: "Organismo Público",
+          actividad: "Equinoterapia",
+          descripcion:
+            "Rehabilitación integral asistida con equinos para niños y adultos.",
+          autoridad: "Lic. Jorge Díaz",
+          web: "esperanza.gob.ar",
+          contacto: "salud@esperanza.gob.ar",
+        },
+        {
+          nombre: "Talabartería El Estribo",
+          entidad: "Auspiciante",
+          actividad: "Talabartería",
+          descripcion:
+            "Equipamiento ecuestre profesional, monturas y cabezadas de competición.",
+          autoridad: "Marta Gómez",
+          web: "elestribo.com.ar",
+          contacto: "ventas@elestribo.com.ar",
+        },
+      ];
+
+      const FEDERADOS_DATA = [
+        {
+          nombre: "Victoria",
+          apellido: "Ocampo",
+          dni: "38.451.209",
+          categoria: "Primera",
+          club: "Club Hípico Argentino",
+          medallas: "12",
+          faltas: "4",
+          ranking: "#1",
+          equino: "Tornado Blue",
+          sexo: "Macho",
+          pasaporte: "ARG-004812",
+        },
+        {
+          nombre: "Martín",
+          apellido: "Dopazo",
+          dni: "35.112.984",
+          categoria: "Primera",
+          club: "Hípico San Isidro",
+          medallas: "18",
+          faltas: "0",
+          ranking: "#2",
+          equino: "Conrad Z",
+          sexo: "Macho",
+          pasaporte: "ARG-003910",
+        },
+        {
+          nombre: "Lucía",
+          apellido: "Fernández",
+          dni: "44.820.115",
+          categoria: "Junior",
+          club: "Círculo Militar",
+          medallas: "7",
+          faltas: "4",
+          ranking: "#5",
+          equino: "Bella Luna",
+          sexo: "Hembra",
+          pasaporte: "ARG-007124",
+        },
+        {
+          nombre: "Mateo",
+          apellido: "Álvarez",
+          dni: "40.331.652",
+          categoria: "Amateur",
+          club: "Club Alemán de Equitación",
+          medallas: "4",
+          faltas: "8",
+          ranking: "#14",
+          equino: "Relámpago",
+          sexo: "Macho",
+          pasaporte: "ARG-006540",
+        },
+      ];
+
+      const NOTICIAS_DATA = [
+        {
+          title: "Dopazo, campeón del Derby 2025",
+          fecha: "2025-10-12",
+          tema: "Concursos",
+          cat: "Concurso",
+          sub: "Subcategoría",
+          excerpt:
+            "En esta sección se muestra el extracto del artículo redactado en formato destacado.",
+          featured: true,
+        },
+        {
+          title: "Resultados Oficiales Copa de Verano",
+          fecha: "2025-10-09",
+          tema: "Concursos",
+          cat: "Concursos",
+          excerpt:
+            "Más de 180 binomios participaron en las cuatro jornadas de salto.",
+        },
+        {
+          title: "Calendario de Exámenes IEAH 2025",
+          fecha: "2025-09-28",
+          tema: "Exámenes",
+          cat: "Exámenes",
+          excerpt:
+            "Fechas confirmadas para los módulos base y complementarios.",
+        },
+        {
+          title: "Circular 98/2024: Oficiales Avalados",
+          fecha: "2024-11-22",
+          tema: "Institucional",
+          cat: "Institucional",
+          excerpt:
+            "Listado actualizado de jueces, diseñadores y stewards avalados para el canon 2025.",
+        },
+        {
+          title: "Actualización de Protocolos FEI HorseApp",
+          fecha: "2025-09-15",
+          tema: "Actualidad",
+          cat: "Actualidad",
+          excerpt:
+            "Recordatorio de la carga obligatoria de temperatura equina previo a concursos.",
+        },
+        {
+          title: "Alianza Comercial con Indumentaria Hípica",
+          fecha: "2025-08-30",
+          tema: "Comercio",
+          cat: "Comercio",
+          excerpt:
+            "Beneficios exclusivos para deportistas federados con cuota al día.",
+        },
+      ];
+
+      const PIE_DATA = [
+        { label: "Veterinario", amount: 3500, percent: 23, color: "#1E6BFF" },
+        { label: "Concursos", amount: 6000, percent: 40, color: "#4B6BFF" },
+        { label: "Herraje", amount: 2000, percent: 13, color: "#A3A3A3" },
+        {
+          label: "Administrativo",
+          amount: 3500,
+          percent: 24,
+          color: "#00224D",
+        },
+      ];
+
+      /* ======================================================================
+       UI Helpers (Toast, Modal, Navigation)
+       ====================================================================== */
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(
+          () => toast.classList.remove("show"),
+          2800,
+        );
+      }
+
+      function openModal(title, htmlContent, onSubmit) {
+        const overlay = document.getElementById("modal-overlay");
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").innerHTML = htmlContent;
+        overlay.classList.add("open");
+
+        const submitBtn = document.getElementById("modal-submit-btn");
+        submitBtn.onclick = () => {
+          if (typeof onSubmit === "function") onSubmit();
+          overlay.classList.remove("open");
+        };
+      }
+
+      document
+        .getElementById("modal-close-btn")
+        .addEventListener("click", () => {
+          document.getElementById("modal-overlay").classList.remove("open");
+        });
+
+      document
+        .getElementById("modal-overlay")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "modal-overlay") {
+            e.currentTarget.classList.remove("open");
+          }
+        });
+
+      function navigate(hash) {
+        if (window.location.hash === hash) {
+          renderApp();
+        } else {
+          window.location.hash = hash;
+        }
+        closeAllDropdowns();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeAllDropdowns() {
+        document.querySelectorAll(".nav-item.open").forEach((item) => {
+          item.classList.remove("open");
+          const trigger = item.querySelector(".dropdown-trigger");
+          if (trigger) trigger.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      /* ======================================================================
+       View Renderers
+       ====================================================================== */
+      function renderInstitucional() {
+        return `
+        <section class="institucional-grid" aria-label="Información institucional">
+          <div>
+            <div class="section-heading-bar">Institucional</div>
+            <h3 class="editorial-h3">Definición institucional</h3>
+            <p class="editorial-p">
+              La Federación Ecuestre Argentina (FEA) en unión con sus entidades asociadas, es la organización nacional que atiende todos los aspectos del quehacer hípico, teniendo como punto de partida los códigos éticos propios de un deporte noble por excelencia. Actualmente la Federación está integrada por unos 400 clubes hípicos activos de todo el país y nuclea a unos 3.000 jinetes y otros tantos caballos federados.
+            </p>
+            <h3 class="editorial-h3">Rol institucional en la comunidad Ecuestre</h3>
+            <p class="editorial-p">
+              La FEA asocia alrededor de 400 clubes hípicos de todo el país, que organizan actividades hípicas competitivas y participativas en 9 disciplinas deportivas distintas. Asimismo, cobija a unos 3.000 jinetes federados, y otros tantos equinos. Solo los federados pueden participar en forma regular de las competencias y actividades educativas y de perfeccionamiento que la FEA organiza y/o supervisa.
+            </p>
+
+            <div class="section-heading-bar" style="margin-top: 1.5rem;">Consideraciones Institucionales</div>
+            <h3 class="editorial-h3">Asegurados</h3>
+            <p class="editorial-p">Se encuentran incluidos en esta Póliza los jinetes y amazonas federados en todas las disciplinas. Sujeto a las normas de edad y presentación de DNI escaneado de ambos lados.</p>
+            <h3 class="editorial-h3">Alcances de Cobertura</h3>
+            <p class="editorial-p">Dentro del edificio y dependencias de la Federación y/o Clubes afiliados durante la enseñanza práctica de ejercicios (Salto, Adiestramiento, etc.) y competencias oficiales.</p>
+            <h3 class="editorial-h3">Designación de Beneficios</h3>
+            <p class="editorial-p">Si los asegurados dentro de la vigencia del seguro no informaran a la Compañía la designación del o los beneficiarios, los mismos serán automáticamente los herederos legales.</p>
+            <h3 class="editorial-h3">Denuncias de Siniestros</h3>
+            <p class="editorial-p">El asegurado o los beneficiarios comunicarán al asegurador el acaecimiento del siniestro dentro de los tres días de conocerlo, bajo pena de perder el derecho a ser indemnizado.</p>
+            <div class="section-heading-bar" style="margin-top: 1.25rem;">Nota</div>
+            <p class="editorial-p">La presente Circular es de carácter informativo. El único documento de valor legal y contractual es la póliza correspondiente, a disposición de los clubes federados.</p>
+          </div>
+
+          <div class="bento-right">
+            <div class="bento-card" style="background: var(--electric); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="font-weight: 800; font-size: 1.2rem;">Estatuto</div>
+                <div style="font-weight: 900; font-size: 1.6rem;">F. E. A. 2017</div>
+              </div>
+              <button class="reglamento-item" style="background: var(--navy); margin-top: 0.75rem;" data-toast="Descargando Estatuto F.E.A. 2017 (PDF)...">
+                <span>Descargar PDF</span><span>↓</span>
+              </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+              <button class="bento-card" style="background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;" data-toast="Teléfono Mesa de Entradas: +54 11 4771-4012" aria-label="Contacto telefónico">☎</button>
+              <button class="bento-card" style="background: var(--beige); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;" data-toast="Correo oficial: info@federacionecuestre.com.ar" aria-label="Correo electrónico">✉</button>
+              <div class="bento-card span-2" style="background: var(--navy); color: #FFFFFF;">
+                <div style="font-size: 0.82rem; font-weight: 700;">Desde 1928</div>
+                <div style="font-size: 1.05rem; font-weight: 800; margin-top: 0.25rem;">24 menciones honoríficas a nivel internacional</div>
+              </div>
+            </div>
+
+            <div class="bento-card span-2" style="background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+              <div>
+                <div style="font-size: 1.05rem; font-weight: 800;">Seguros y Aranceles de Federación desde</div>
+                <span style="display: inline-block; background: var(--danger); padding: 0.25rem 0.85rem; border-radius: 6px; font-weight: 900; font-size: 1.15rem; margin-top: 0.45rem;">$15.000</span>
+              </div>
+              <button class="btn-primary-blue" data-route="#/dashboard">Abonar</button>
+            </div>
+
+            <div class="authorities-card span-2">
+              <div>
+                <div class="authority-avatar">👤</div>
+                <div style="font-weight: 800; font-size: 0.86rem;">Marcelo L. Brandolino</div>
+                <div style="font-size: 0.74rem; opacity: 0.9;">Presidente</div>
+              </div>
+              <div>
+                <div class="authority-avatar">👤</div>
+                <div style="font-weight: 800; font-size: 0.86rem;">Gaspar Martínez T.</div>
+                <div style="font-size: 0.74rem; opacity: 0.9;">Vicepresidente</div>
+              </div>
+              <div>
+                <div class="authority-avatar">👤</div>
+                <div style="font-weight: 800; font-size: 0.86rem;">César Lopardo</div>
+                <div style="font-size: 0.74rem; opacity: 0.9;">Secretario General</div>
+              </div>
+            </div>
+
+            <div class="bento-card" style="background: var(--beige);">
+              <div style="font-size: 0.72rem; font-weight: 700; color: var(--navy);">ÚLTIMO CIRCULAR</div>
+              <div style="font-size: 0.98rem; font-weight: 900; color: var(--navy); margin: 0.35rem 0;">CIRCULAR 98/2024: OFICIALES Y FUNCIONARIOS</div>
+              <div style="font-size: 0.75rem; text-align: right; color: var(--text-muted);">22/11/2024</div>
+            </div>
+
+            <div class="bento-card" style="background: #4B5563; color: #FFFFFF;">
+              <div style="font-size: 0.72rem; font-weight: 700;">ÚLTIMO MEMORANDUM</div>
+              <div style="font-size: 0.98rem; font-weight: 900; margin: 0.35rem 0;">XXVII CAMPEONATO FEDERAL DE SALTOS</div>
+              <div style="font-size: 0.75rem; text-align: right; opacity: 0.85;">08/05/2024</div>
+            </div>
+
+            <div class="news-featured-card span-2">
+              <div class="news-featured-content">
+                <span class="badge-pill badge-orange">Concursos</span>
+                <span class="badge-pill badge-yellow">Destacado</span>
+                <h3 style="font-size: 1.4rem; font-weight: 800;">Dopazo, campeón del Derby 2025</h3>
+                <p style="font-size: 0.86rem; color: #E5E7EB;">En esta sección se muestra el extracto del artículo redactado en formato destacado para la portada institucional.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderCalendario() {
+        const year = STATE.calendarYear;
+        const month = STATE.calendarMonth;
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const activeEvent =
+          EVENTS_DATA[STATE.activeEventIdx % EVENTS_DATA.length];
+
+        let daysHtml = "";
+        for (let i = 0; i < firstDay; i++) {
+          daysHtml += "<div></div>";
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayOfWeek = new Date(year, month, d).getDay();
+          const isOct2025 = year === 2025 && month === 9;
+          const classes = ["cal-day"];
+          if (dayOfWeek === 0) classes.push("sunday");
+          if (isOct2025 && d === 3) classes.push("range-start");
+          else if (isOct2025 && d === 9) classes.push("range-end");
+          else if (isOct2025 && d > 3 && d < 9) classes.push("in-range");
+          else if (d === STATE.selectedDay) classes.push("selected-day");
+
+          let dot = "";
+          if (isOct2025 && (d === 6 || d === 7 || d === 8))
+            dot = '<span class="cal-dot blue"></span>';
+          if (isOct2025 && d === 19) dot = '<span class="cal-dot red"></span>';
+
+          daysHtml += `<button class="${classes.join(" ")}" data-day="${d}" aria-label="Día ${d} de ${MONTHS_ES[month]}">${d}${dot}</button>`;
+        }
+
+        return `
+        <section class="calendar-layout" aria-label="Calendario de eventos">
+          <div class="calendar-card">
+            <div class="calendar-header">
+              <div>
+                <div class="cal-year">${year}</div>
+                <div class="cal-month">${MONTHS_ES[month]}</div>
+              </div>
+              <div class="cal-nav-btns">
+                <button class="cal-nav-btn" id="cal-prev" aria-label="Mes anterior">‹</button>
+                <button class="cal-nav-btn" id="cal-next" aria-label="Mes siguiente">›</button>
+              </div>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-weekday">Su</div>
+              <div class="cal-weekday">Mo</div>
+              <div class="cal-weekday">Tu</div>
+              <div class="cal-weekday">We</div>
+              <div class="cal-weekday">Th</div>
+              <div class="cal-weekday">Fr</div>
+              <div class="cal-weekday">Sa</div>
+              ${daysHtml}
+            </div>
+          </div>
+
+          <div>
+            <div class="event-card-navy">
+              <div class="event-time-col">
+                <span>${activeEvent.start.split(":")[0]}</span>
+                <span>${activeEvent.start.split(":")[1]}</span>
+                <span class="event-time-line"></span>
+                <span>${activeEvent.end.split(":")[0]}</span>
+                <span>${activeEvent.end.split(":")[1]}</span>
+              </div>
+              <div class="event-details">
+                <div style="font-size: 0.78rem; color: #93C5FD; font-weight: 700; margin-bottom: 0.2rem;">${activeEvent.dayRange}</div>
+                <h3>${activeEvent.title}</h3>
+                <p>${activeEvent.description}</p>
+              </div>
+            </div>
+
+            <div class="stacked-cards" aria-label="Otros eventos destacados">
+              <button class="stacked-layer layer-1" data-event-idx="3">19 Oct — Torneo Metropolitano de Primavera</button>
+              <button class="stacked-layer layer-2" data-event-idx="0">3-9 Oct — Copa de Verano General Pueyrredón</button>
+              <button class="stacked-layer layer-3" data-event-idx="2">7 Oct — Inspección Veterinaria Obligatoria</button>
+              <button class="layer-4" data-event-idx="1" style="width: 100%; text-align: left;">
+                <div style="font-size: 0.8rem; opacity: 0.9;">Haz clic en cualquier tarjeta para alternar</div>
+                <div style="font-size: 1.2rem; font-weight: 800; margin-top: 0.25rem;">6 Oct — Clínica Técnica de Salto FEA</div>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderDisciplinas() {
+        const disc = STATE.selectedDiscipline;
+        return `
+        <section class="disciplinas-grid" aria-label="Disciplina ${disc}">
+          <div>
+            <div class="salto-hero">
+              <h2>${disc}</h2>
+              <svg viewBox="0 0 240 120" width="100%" height="120" fill="#FFFFFF" aria-hidden="true">
+                <path d="M40 96 C55 72, 80 58, 108 62 L134 40 L146 44 L132 62 C148 56, 168 58, 186 74 L178 82 C164 70, 148 70, 134 78 L128 102 L116 100 L120 80 C98 78, 78 84, 58 104 Z"/>
+                <circle cx="110" cy="40" r="8"/>
+              </svg>
+            </div>
+
+            <div class="reglamentos-card">
+              <h3 style="font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 1rem;">Reglamentos</h3>
+              <button class="reglamento-item" data-toast="Descargando FEI Jumping Rules, 27th edition...">
+                <span>FEI Jumping Rules, 27th edition, Updates Effective 2025</span><span>↓</span>
+              </button>
+              <button class="reglamento-item" data-toast="Descargando Reglamento Nacional de ${disc} FEA...">
+                <span>Reglamento Nacional de ${disc} FEA — Edición Marzo 2024</span><span>↓</span>
+              </button>
+              <button class="reglamento-item" data-toast="Descargando Lista de normas para cascos...">
+                <span>Lista de normas internacionales de testeo aplicables a los cascos</span><span>↓</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="bento-card" style="background: var(--beige);">
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem;">Próximos Eventos</h3>
+              <div class="event-card-navy" style="padding: 1rem;">
+                <div class="event-details">
+                  <h3 style="font-size: 1rem;">COPA DE VERANO “GENERAL PUEYRREDÓN”</h3>
+                  <p>07:00 – 18:30 | Categoría junior, segunda y amateur.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+              <div class="bento-card" style="background: var(--beige);">
+                <div style="font-size: 0.7rem; font-weight: 700; color: var(--navy);">ÚLTIMO CIRCULAR</div>
+                <div style="font-size: 0.92rem; font-weight: 900; color: var(--navy); margin-top: 0.3rem;">CIRCULAR 98/2024</div>
+              </div>
+              <div class="bento-card" style="background: var(--electric); color: #FFFFFF;">
+                <div style="font-size: 0.7rem; font-weight: 700;">ÚLTIMO MEMORANDUM</div>
+                <div style="font-size: 0.92rem; font-weight: 900; margin-top: 0.3rem;">XXVII CAMPEONATO FEDERAL</div>
+              </div>
+            </div>
+
+            <div class="ranking-card">
+              <h3 style="font-size: 1.4rem; text-align: center; margin-bottom: 0.75rem;">Ranking</h3>
+              <input type="search" id="ranking-search" class="filter-control" style="width: 100%; background: #374151; color: #FFFFFF; border-color: #4B5563; margin-bottom: 0.75rem;" placeholder="Categoría, Concurso o Nombre" aria-label="Filtrar ranking" />
+              <div id="ranking-list">
+                ${renderRankingRows("")}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-heading-bar">Reseña Deportiva</div>
+            <h3 class="editorial-h3">Los inicios</h3>
+            <p class="editorial-p">Apasionados por la emoción de volar sobre obstáculos, el deseo de observar el espectáculo de un binomio (caballo y jinete) saltando dio origen a la disciplina ecuestre más difundida y practicada en todo el mundo.</p>
+            <h3 class="editorial-h3">El ${disc.toLowerCase()} en la República Argentina</h3>
+            <p class="editorial-p">La República Argentina no tardó en incorporar esta disciplina, favorecida por la gran importancia que las instituciones deportivas otorgaron siempre a las prácticas ecuestres y su difusión federal.</p>
+            <h3 class="editorial-h3">Propósito Institucional</h3>
+            <p class="editorial-p">La Federación Ecuestre Argentina impulsa la organización de pruebas especiales para categorías Children (hasta 14 años), Junior (14 a 18 años) y Young Riders (16 a 21 años) para acompañar el desarrollo generacional.</p>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderRankingRows(query) {
+        const q = query.trim().toLowerCase();
+        const filtered = RANKING_DATA.filter(
+          (r) =>
+            r.name.toLowerCase().includes(q) ||
+            r.category.toLowerCase().includes(q) ||
+            r.event.toLowerCase().includes(q),
+        );
+        if (!filtered.length) {
+          return '<p style="font-size: 0.85rem; color: #9CA3AF; text-align: center;">Sin resultados para esa búsqueda.</p>';
+        }
+        return filtered
+          .map(
+            (r) => `
+        <div class="ranking-row">
+          <div style="width: 34px; height: 34px; border-radius: 50%; background: #B45309; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;">${r.name.charAt(0)}</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 700; font-size: 0.9rem;">${r.name}</div>
+            <div style="font-size: 0.78rem; color: #D1D5DB;">${r.medallas} &nbsp; <strong>${r.pts} pts.</strong> · ${r.category}</div>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function renderCertificaciones() {
+        const activeCourse = COURSES_LIST[STATE.selectedCourseIdx];
+        const yr = CERT_YEARS[STATE.selectedCertYear];
+
+        return `
+        <section aria-label="Certificaciones Profesionales">
+          <div class="cert-top-grid">
+            <div>
+              <div class="section-heading-bar">Oferta de la Secretaría de Enseñanza</div>
+              <h3 class="editorial-h3">Autorización</h3>
+              <p class="editorial-p">A fines de 1997 la Comisión Directiva de la Federación Ecuestre Argentina aprobó el plan de creación del Instituto Superior de Enseñanza Hípica (IEAH), siendo el primer Instituto de Enseñanza Hípica fundado en el Continente Americano.</p>
+              <h3 class="editorial-h3">Compromiso</h3>
+              <p class="editorial-p">La Federación dicta cursos, clínicas y seminarios dirigidos a jinetes, jueces, entrenadores, profesores, veterinarios y veedores en modalidad presencial y a distancia en todo el país.</p>
+            </div>
+            <div class="courses-grid">
+              ${COURSES_LIST.map(
+                (course, idx) => `
+                <button class="course-card ${idx === STATE.selectedCourseIdx ? "selected" : ""}" data-course-idx="${idx}">
+                  ${course}
+                </button>
+              `,
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="hero-banner" style="margin-bottom: 1rem;">
+            <div class="hero-banner-title">
+              <p style="margin: 0 0 0.25rem; font-size: 0.85rem;">Información curricular y requisitos de inscripción</p>
+              <h1>${activeCourse}</h1>
+            </div>
+          </div>
+
+          <div class="cert-badges">
+            <span class="cert-badge">3 años de duración</span>
+            <span class="cert-badge">Cierre de inscripción: 18 de Marzo 2024 – 10:00 hs.</span>
+            <button class="btn-primary-blue" data-toast="Redirigiendo a pasarela de Pago de Matrículas...">Pago de Matrículas</button>
+          </div>
+
+          <div class="year-tabs" role="tablist">
+            ${[1, 2, 3]
+              .map(
+                (n) => `
+              <button class="year-tab ${n === STATE.selectedCertYear ? "active" : ""}" role="tab" data-cert-year="${n}">
+                ${n === 1 ? "Primer Año" : n === 2 ? "Segundo Año" : "Tercer Año"}
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+
+          <div class="cert-detail-grid">
+            <div>
+              <h4 class="editorial-h3" style="margin-top: 0;">REQUISITOS:</h4>
+              <p class="editorial-p">${yr.requisitos}</p>
+              <h4 class="editorial-h3">MODALIDAD:</h4>
+              <p class="editorial-p">${yr.modalidad}</p>
+              <h4 class="editorial-h3">MÓDULO BASE:</h4>
+              <p class="editorial-p">${yr.modulo1}</p>
+              <h4 class="editorial-h3">MÓDULOS COMPLEMENTARIOS:</h4>
+              <p class="editorial-p">${yr.modulo2}</p>
+              <h4 class="editorial-h3">CLÍNICAS:</h4>
+              <p class="editorial-p">${yr.clinicas}</p>
+            </div>
+            <div>
+              <div class="important-box">
+                <strong style="display: block; margin-bottom: 0.4rem;">IMPORTANTE:</strong>
+                Para pasar a Segundo año es obligatorio tener aprobados los Módulos Base (Adiestramiento, Salto y Didáctica). Los Módulos Complementarios y Clínicas deberán estar aprobados para iniciar el Tercer año según Circular 17/2022.
+              </div>
+              <button class="btn-primary-blue" style="width: 100%; background: var(--navy); padding: 0.9rem;" data-toast="Descargando Cronograma y Bibliografía (PDF)...">
+                Cronograma y Bibliografía ↓
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderVeterinario() {
+        return `
+        <section class="vet-grid" aria-label="Área Veterinaria">
+          <div>
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div style="font-size: 2rem; font-weight: 900; letter-spacing: 0.04em;">FEI</div>
+              <div style="font-size: 0.95rem; font-weight: 600; margin-top: -0.5rem; margin-bottom: 0.5rem;">HorseApp</div>
+              <div class="vet-tag" style="background: #111827;">Obligatoriedad 01/2022</div>
+              <div class="vet-tag" style="background: #4B5563;">Prevención de EHV-1</div>
+              <div class="vet-tag" style="background: var(--green);">CHF 400 de sanción</div>
+              <div class="vet-tag" style="background: var(--green-dark);">2 tomas diarias por 3 días hasta y durante competencia</div>
+              <div class="vet-tag" style="background: var(--green);">Auto-certificación online</div>
+            </div>
+            <div class="vet-download-row">
+              <button class="btn-primary-blue" style="background: var(--green-dark);" data-toast="Abriendo FEI HorseApp en App Store...">Descarga Apple</button>
+              <button class="btn-primary-blue" style="background: var(--green);" data-toast="Abriendo FEI HorseApp en Google Play...">Descarga Android</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="news-featured-card" style="flex: 1;">
+              <div class="news-featured-content">
+                <span class="badge-pill badge-yellow">Sanidad Equina</span>
+                <h3 style="font-size: 1.65rem; font-weight: 800;">Dopazo, campeón del Derby 2025</h3>
+                <p style="font-size: 0.9rem; color: #E5E7EB;">En esta sección se muestra el extracto del artículo redactado en formato carrusel automático junto a novedades veterinarias.</p>
+              </div>
+            </div>
+
+            <div class="senasa-banner">
+              <div style="text-align: center;">
+                <div style="color: #E11D48; font-weight: 900; font-size: 2rem; line-height: 1;">AVISÁ</div>
+                <div style="font-weight: 800; color: #4B5563; font-size: 1.05rem;">AL senasa</div>
+              </div>
+              <div style="max-width: 240px; font-size: 0.85rem; color: var(--text-dark);">
+                <strong>LA PREVENCIÓN Y LA DETECCIÓN TEMPRANA DE ENFERMEDADES</strong><br/>
+                Son fundamentales para proteger nuestro estatus sanitario.
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="bento-card" style="background: var(--green); color: #052E16; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 800;">ÚLTIMO CIRCULAR</div>
+                <div style="font-size: 1.25rem; font-weight: 900; margin-top: 0.6rem; line-height: 1.25;">CIRCULAR 98/2024: OFICIALES Y FUNCIONARIOS AVALADOS CANON 2025</div>
+              </div>
+              <div style="text-align: right; font-weight: 700; font-size: 0.85rem;">22/11/2024</div>
+            </div>
+
+            <button class="bento-card" id="open-vet-form-btn" style="background: #000000; color: #FFFFFF; text-align: left; display: flex; align-items: center; justify-content: space-between; min-height: 120px;">
+              <span style="font-size: 1.3rem; font-weight: 700;">Formulario</span>
+              <span style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;">+</span>
+            </button>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderMiembros() {
+        return `
+        <section aria-label="Miembros Oficiales">
+          <div class="hero-banner">
+            <div class="hero-banner-title">
+              <h1>Miembros Oficiales</h1>
+              <p>Base de datos de todas las entidades jurídicas autorizadas por la Federación Ecuestre Argentina.</p>
+            </div>
+            <div class="banner-filters">
+              <select id="miembro-entidad" class="filter-control" aria-label="Filtrar por entidad">
+                <option value="">Entidad (Todas)</option>
+                <option value="Club Hípico">Club Hípico</option>
+                <option value="Organismo Público">Organismo Público</option>
+                <option value="Emprendimiento">Emprendimiento</option>
+                <option value="Equino">Equino</option>
+                <option value="Auspiciante">Auspiciante</option>
+              </select>
+              <select id="miembro-actividad" class="filter-control" aria-label="Filtrar por actividad">
+                <option value="">Actividad (Todas)</option>
+                <option value="Deporte">Deporte</option>
+                <option value="Haras">Haras</option>
+                <option value="Equinoterapia">Equinoterapia</option>
+                <option value="Talabartería">Talabartería</option>
+              </select>
+              <input type="search" id="miembro-search" class="filter-control" placeholder="Buscar" aria-label="Buscar miembro oficial" />
+            </div>
+          </div>
+          <div id="miembros-results"></div>
+        </section>
+      `;
+      }
+
+      function updateMiembrosResults() {
+        const entidad = document.getElementById("miembro-entidad")?.value || "";
+        const actividad =
+          document.getElementById("miembro-actividad")?.value || "";
+        const q = (document.getElementById("miembro-search")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        const filtered = MIEMBROS_DATA.filter(
+          (m) =>
+            (!entidad || m.entidad === entidad) &&
+            (!actividad || m.actividad === actividad) &&
+            (!q ||
+              m.nombre.toLowerCase().includes(q) ||
+              m.descripcion.toLowerCase().includes(q)),
+        );
+
+        const totalPages = Math.max(
+          1,
+          Math.ceil(filtered.length / STATE.itemsPerPage),
+        );
+        if (STATE.miembrosPage > totalPages) STATE.miembrosPage = 1;
+        const slice = filtered.slice(
+          (STATE.miembrosPage - 1) * STATE.itemsPerPage,
+          STATE.miembrosPage * STATE.itemsPerPage,
+        );
+
+        const container = document.getElementById("miembros-results");
+        if (!container) return;
+
+        container.innerHTML = slice.length
+          ? `
+        <div class="directory-list">
+          ${slice
+            .map(
+              (m) => `
+            <article class="dir-card">
+              <div class="dir-media">Logo<br/>${m.nombre.split(" ")[0]}</div>
+              <div class="dir-fields">
+                <div class="dir-field"><strong>Nombre</strong>${m.nombre}</div>
+                <div class="dir-field"><strong>Entidad</strong>${m.entidad}</div>
+                <div class="dir-field"><strong>Actividad</strong>${m.actividad}</div>
+                <div class="dir-field full-row"><strong>Descripción</strong>${m.descripcion}</div>
+                <div class="dir-field"><strong>Autoridad</strong>${m.autoridad}</div>
+                <div class="dir-field"><strong>Sitio web</strong>${m.web}</div>
+                <div class="dir-field"><strong>Contacto</strong>${m.contacto}</div>
+              </div>
+            </article>
+          `,
+            )
+            .join("")}
+        </div>
+        ${renderPaginationHtml(STATE.miembrosPage, totalPages, "miembros")}
+      `
+          : '<p class="editorial-p">No se encontraron miembros oficiales con esos filtros.</p>';
+      }
+
+      function renderFederados() {
+        return `
+        <section aria-label="Federados">
+          <div class="hero-banner">
+            <div class="hero-banner-title">
+              <h1>Federados</h1>
+              <p>Base de datos de todos los deportistas federados y miembros de la Federación Ecuestre Argentina.</p>
+            </div>
+            <div class="banner-filters">
+              <input type="search" id="fed-nombre" class="filter-control" placeholder="Nombre y Apellido" aria-label="Nombre y Apellido" />
+              <select id="fed-categoria" class="filter-control" aria-label="Categoría">
+                <option value="">Categoría (Todas)</option>
+                <option value="Amateur">Amateur</option>
+                <option value="Young rider">Young rider</option>
+                <option value="Pre-junior">Pre-junior</option>
+                <option value="Junior">Junior</option>
+                <option value="Tercera">Tercera</option>
+                <option value="Segunda">Segunda</option>
+                <option value="Primera">Primera</option>
+              </select>
+            </div>
+          </div>
+          <div id="federados-results"></div>
+        </section>
+      `;
+      }
+
+      function updateFederadosResults() {
+        const cat = document.getElementById("fed-categoria")?.value || "";
+        const q = (document.getElementById("fed-nombre")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        const filtered = FEDERADOS_DATA.filter(
+          (f) =>
+            (!cat || f.categoria === cat) &&
+            (!q ||
+              `${f.nombre} ${f.apellido}`.toLowerCase().includes(q) ||
+              f.club.toLowerCase().includes(q)),
+        );
+
+        const totalPages = Math.max(
+          1,
+          Math.ceil(filtered.length / STATE.itemsPerPage),
+        );
+        if (STATE.federadosPage > totalPages) STATE.federadosPage = 1;
+        const slice = filtered.slice(
+          (STATE.federadosPage - 1) * STATE.itemsPerPage,
+          STATE.federadosPage * STATE.itemsPerPage,
+        );
+
+        const container = document.getElementById("federados-results");
+        if (!container) return;
+
+        container.innerHTML = slice.length
+          ? `
+        <div class="directory-list">
+          ${slice
+            .map(
+              (f) => `
+            <article class="dir-card">
+              <div class="dir-media">Foto<br/>${f.nombre}</div>
+              <div class="dir-fields">
+                <div class="dir-field"><strong>Nombre</strong>${f.nombre}</div>
+                <div class="dir-field"><strong>Apellido</strong>${f.apellido}</div>
+                <div class="dir-field"><strong>DNI</strong>${f.dni}</div>
+                <div class="dir-field"><strong>Categoría</strong>${f.categoria}</div>
+                <div class="dir-field"><strong>Club</strong>${f.club}</div>
+                <div class="dir-field"><strong>Ranking 2025</strong>${f.ranking}</div>
+                <div class="dir-field"><strong>Medallas 2025</strong>${f.medallas}</div>
+                <div class="dir-field"><strong>Faltas 2025</strong>${f.faltas}</div>
+                <div class="dir-field"><strong>Nombre del Equino</strong>${f.equino}</div>
+                <div class="dir-field"><strong>Sexo del Equino</strong>${f.sexo}</div>
+                <div class="dir-field"><strong>Pasaporte</strong>${f.pasaporte}</div>
+              </div>
+            </article>
+          `,
+            )
+            .join("")}
+        </div>
+        ${renderPaginationHtml(STATE.federadosPage, totalPages, "federados")}
+      `
+          : '<p class="editorial-p">No se encontraron deportistas federados con esos filtros.</p>';
+      }
+
+      function renderNoticias() {
+        return `
+        <section aria-label="Noticias Ecuestres">
+          <div class="hero-banner">
+            <div class="hero-banner-title">
+              <p style="margin: 0 0 0.25rem; font-size: 0.85rem;">Entérate de todas las novedades del mundo equino</p>
+              <h1>Noticias Ecuestres</h1>
+            </div>
+            <div class="banner-filters">
+              <input type="date" id="not-fecha" class="filter-control" aria-label="Filtrar por fecha" />
+              <select id="not-tema" class="filter-control" aria-label="Filtrar por tema">
+                <option value="">Tema (Todos)</option>
+                <option value="Concursos">Concursos</option>
+                <option value="Exámenes">Exámenes</option>
+                <option value="Institucional">Institucional</option>
+                <option value="Actualidad">Actualidad</option>
+                <option value="Comercio">Comercio</option>
+              </select>
+              <input type="search" id="not-search" class="filter-control" placeholder="Buscar" aria-label="Buscar noticia" />
+            </div>
+          </div>
+          <div id="noticias-results"></div>
+        </section>
+      `;
+      }
+
+      function updateNoticiasResults() {
+        const tema = document.getElementById("not-tema")?.value || "";
+        const q = (document.getElementById("not-search")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        const filtered = NOTICIAS_DATA.filter(
+          (n) =>
+            (!tema || n.tema === tema) &&
+            (!q ||
+              n.title.toLowerCase().includes(q) ||
+              n.excerpt.toLowerCase().includes(q)),
+        );
+
+        const container = document.getElementById("noticias-results");
+        if (!container) return;
+
+        container.innerHTML = filtered.length
+          ? `
+        <div class="noticias-grid">
+          ${filtered
+            .map((n) =>
+              n.featured
+                ? `
+            <article class="news-featured-card">
+              <div class="news-featured-content">
+                <span class="badge-pill badge-orange">${n.cat}</span>
+                <span class="badge-pill badge-yellow">${n.sub || "Destacado"}</span>
+                <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.35rem;">${n.title}</h3>
+                <p style="font-size: 0.8rem; color: #E5E7EB;">${n.excerpt}</p>
+              </div>
+            </article>
+          `
+                : `
+            <article class="noticia-card-placeholder">
+              <div>
+                <span class="badge-pill badge-orange" style="background: var(--navy);">${n.tema}</span>
+                <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-top: 0.5rem;">${n.title}</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.45rem;">${n.excerpt}</p>
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">${n.fecha}</div>
+            </article>
+          `,
+            )
+            .join("")}
+        </div>
+        ${renderPaginationHtml(1, 1, "noticias")}
+      `
+          : '<p class="editorial-p">No hay noticias que coincidan con tu búsqueda.</p>';
+      }
+
+      function renderDashboard() {
+        // Build SVG pie chart segments deterministically.
+        let cumulative = 0;
+        const radius = 50;
+        const circumference = 2 * Math.PI * radius;
+        const slicesSvg = PIE_DATA.map((item) => {
+          const dash = (item.percent / 100) * circumference;
+          const offset = -cumulative;
+          cumulative += dash;
+          return `<circle r="${radius}" cx="70" cy="70" fill="transparent" stroke="${item.color}" stroke-width="58" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="${offset}" data-toast="${item.label}: $${item.amount.toLocaleString("es-AR")} (${item.percent}%)" style="cursor:pointer; transition: opacity 0.2s;" />`;
+        }).join("");
+
+        return `
+        <section class="dashboard-shell" aria-label="Dashboard Usuario">
+          <div>
+            <div class="pagos-card">
+              <div class="pagos-header">
+                <div>
+                  <div style="font-weight: 700; color: var(--navy);">Abril 2025</div>
+                  <div style="font-size: 2.3rem; font-weight: 800; color: var(--navy); line-height: 1.1;">$15.000</div>
+                </div>
+                <div style="font-size: 2.2rem; font-weight: 900; color: var(--navy);">Pagos</div>
+              </div>
+              <div class="pagos-body">
+                <div class="pie-legend">
+                  ${PIE_DATA.map(
+                    (p) => `
+                    <div class="legend-item" data-toast="${p.label}: $${p.amount.toLocaleString("es-AR")} (${p.percent}%)">
+                      <span class="legend-dot" style="background: ${p.color};"></span>
+                      <span>${p.label}</span>
+                    </div>
+                  `,
+                  ).join("")}
+                </div>
+                <svg width="150" height="150" viewBox="0 0 140 140" style="transform: rotate(-90deg);" aria-label="Gráfico circular de pagos">
+                  ${slicesSvg}
+                </svg>
+              </div>
+            </div>
+
+            <button class="msg-badge-btn" data-toast="Tienes 1 notificación nueva de la Secretaría de Enseñanza." aria-label="Notificaciones">
+              <span style="font-size: 1.9rem;">✉</span>
+              <span class="msg-dot"></span>
+            </button>
+          </div>
+
+          <div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <div class="bento-card" style="background: var(--navy); color: #FFFFFF; flex: 1; padding: 0.7rem 1rem; display: flex; align-items: center; justify-content: space-between;">
+                <span style="opacity: 0.8;">Buscar</span><span>🔍</span>
+              </div>
+              <div class="bento-card" style="background: var(--electric); color: #FFFFFF; width: 64px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👤</div>
+            </div>
+
+            <div class="track-card">
+              <div style="text-align: right;">
+                <div style="font-weight: 800; font-size: 1.05rem;">Track</div>
+                <div style="color: #D1D5DB; font-size: 0.95rem;">Curso de Diseñadores y Armadores</div>
+              </div>
+              <div class="track-progress-box">35%</div>
+              <div style="background: #4B5563; border-radius: var(--radius-sm); padding: 1rem; text-align: right;">
+                <div style="font-weight: 800; font-size: 0.95rem;">Próxima Lección</div>
+                <div style="font-size: 0.86rem; color: #E5E7EB;">Temario 3: Didáctica Hípica y Planeamiento Educativo.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function renderPaginationHtml(current, total, scope) {
+        let btns = "";
+        for (let i = 1; i <= total; i++) {
+          btns += `<button class="page-btn ${i === current ? "active" : ""}" data-page-scope="${scope}" data-page="${i}">${i}</button>`;
+        }
+        return `
+        <nav class="pagination" aria-label="Paginación">
+          <button class="page-btn page-arrow" data-page-scope="${scope}" data-page="${current - 1}" ${current <= 1 ? "disabled" : ""}>‹</button>
+          ${btns}
+          <button class="page-btn page-arrow" data-page-scope="${scope}" data-page="${current + 1}" ${current >= total ? "disabled" : ""}>›</button>
+        </nav>
+      `;
+      }
+
+      /* ======================================================================
+       Router & Event Delegation
+       ====================================================================== */
+      function renderApp() {
+        const hash = window.location.hash || "#/institucional";
+        STATE.route = hash;
+
+        const app = document.getElementById("app");
+        switch (hash) {
+          case "#/calendario":
+            app.innerHTML = renderCalendario();
+            break;
+          case "#/disciplinas":
+            app.innerHTML = renderDisciplinas();
+            break;
+          case "#/certificaciones":
+            app.innerHTML = renderCertificaciones();
+            break;
+          case "#/veterinario":
+            app.innerHTML = renderVeterinario();
+            break;
+          case "#/miembros":
+            app.innerHTML = renderMiembros();
+            updateMiembrosResults();
+            break;
+          case "#/federados":
+            app.innerHTML = renderFederados();
+            updateFederadosResults();
+            break;
+          case "#/noticias":
+            app.innerHTML = renderNoticias();
+            updateNoticiasResults();
+            break;
+          case "#/dashboard":
+            app.innerHTML = renderDashboard();
+            break;
+          default:
+            app.innerHTML = renderInstitucional();
+            break;
+        }
+
+        // Highlight active navigation link.
+        document
+          .querySelectorAll(".nav-pill.direct-link, .profile-btn")
+          .forEach((el) => {
+            el.classList.toggle("active", el.dataset.route === hash);
+          });
+      }
+
+      document.addEventListener("click", (e) => {
+        // Dropdown toggle
+        const dropdownTrigger = e.target.closest(".dropdown-trigger");
+        if (dropdownTrigger) {
+          const parent = dropdownTrigger.closest(".nav-item");
+          const wasOpen = parent.classList.contains("open");
+          closeAllDropdowns();
+          if (!wasOpen) {
+            parent.classList.add("open");
+            dropdownTrigger.setAttribute("aria-expanded", "true");
+          }
+          return;
+        }
+
+        // Close dropdowns on outside click
+        if (!e.target.closest(".nav-item")) {
+          closeAllDropdowns();
+        }
+
+        // Route navigation
+        const routeBtn = e.target.closest("[data-route]");
+        if (routeBtn) {
+          navigate(routeBtn.dataset.route);
+          return;
+        }
+
+        // Discipline selection
+        const discBtn = e.target.closest("[data-discipline]");
+        if (discBtn) {
+          STATE.selectedDiscipline = discBtn.dataset.discipline;
+          document
+            .querySelectorAll("#disciplinas-dropdown button")
+            .forEach((b) => b.classList.remove("active-sub"));
+          discBtn.classList.add("active-sub");
+          navigate("#/disciplinas");
+          return;
+        }
+
+        // Toast triggers
+        const toastBtn = e.target.closest("[data-toast]");
+        if (toastBtn) {
+          showToast(toastBtn.dataset.toast);
+          return;
+        }
+
+        // Calendar month navigation & day selection
+        if (e.target.closest("#cal-prev")) {
+          STATE.calendarMonth--;
+          if (STATE.calendarMonth < 0) {
+            STATE.calendarMonth = 11;
+            STATE.calendarYear--;
+          }
+          renderApp();
+          return;
+        }
+        if (e.target.closest("#cal-next")) {
+          STATE.calendarMonth++;
+          if (STATE.calendarMonth > 11) {
+            STATE.calendarMonth = 0;
+            STATE.calendarYear++;
+          }
+          renderApp();
+          return;
+        }
+        const calDay = e.target.closest("[data-day]");
+        if (calDay) {
+          STATE.selectedDay = Number(calDay.dataset.day);
+          if (STATE.selectedDay === 6) STATE.activeEventIdx = 1;
+          else if (STATE.selectedDay === 7) STATE.activeEventIdx = 2;
+          else if (STATE.selectedDay === 19) STATE.activeEventIdx = 3;
+          else STATE.activeEventIdx = 0;
+          renderApp();
+          return;
+        }
+        const eventLayer = e.target.closest("[data-event-idx]");
+        if (eventLayer) {
+          STATE.activeEventIdx = Number(eventLayer.dataset.eventIdx);
+          renderApp();
+          return;
+        }
+
+        // Certificaciones course & year selection
+        const courseBtn = e.target.closest("[data-course-idx]");
+        if (courseBtn) {
+          STATE.selectedCourseIdx = Number(courseBtn.dataset.courseIdx);
+          renderApp();
+          return;
+        }
+        const yearBtn = e.target.closest("[data-cert-year]");
+        if (yearBtn) {
+          STATE.selectedCertYear = Number(yearBtn.dataset.certYear);
+          renderApp();
+          return;
+        }
+
+        // Veterinario modal trigger
+        if (e.target.closest("#open-vet-form-btn")) {
+          openModal(
+            "Formulario de Notificación Sanitaria",
+            `<p style="font-size:0.9rem; color: var(--text-muted); margin-bottom:0.75rem;">Complete los datos básicos del equino para informar a la Secretaría Veterinaria:</p>
+           <input type="text" class="filter-control" style="width:100%; margin-bottom:0.6rem;" placeholder="Nombre del equino" />
+           <input type="text" class="filter-control" style="width:100%; margin-bottom:0.6rem;" placeholder="N° de Pasaporte / Microchip" />
+           <input type="text" class="filter-control" style="width:100%;" placeholder="Club Hípico / Ubicación" />`,
+            () =>
+              showToast(
+                "Formulario enviado correctamente a la Secretaría Veterinaria.",
+              ),
+          );
+          return;
+        }
+
+        // Pagination
+        const pageBtn = e.target.closest("[data-page-scope]");
+        if (pageBtn && !pageBtn.disabled) {
+          const scope = pageBtn.dataset.pageScope;
+          const page = Number(pageBtn.dataset.page);
+          if (scope === "miembros") {
+            STATE.miembrosPage = page;
+            updateMiembrosResults();
+          }
+          if (scope === "federados") {
+            STATE.federadosPage = page;
+            updateFederadosResults();
+          }
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "ranking-search") {
+          const list = document.getElementById("ranking-list");
+          if (list) list.innerHTML = renderRankingRows(e.target.value);
+        }
+        if (["miembro-search"].includes(e.target.id)) {
+          STATE.miembrosPage = 1;
+          updateMiembrosResults();
+        }
+        if (["fed-nombre"].includes(e.target.id)) {
+          STATE.federadosPage = 1;
+          updateFederadosResults();
+        }
+        if (["not-search"].includes(e.target.id)) {
+          updateNoticiasResults();
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        if (["miembro-entidad", "miembro-actividad"].includes(e.target.id)) {
+          STATE.miembrosPage = 1;
+          updateMiembrosResults();
+        }
+        if (e.target.id === "fed-categoria") {
+          STATE.federadosPage = 1;
+          updateFederadosResults();
+        }
+        if (["not-tema", "not-fecha"].includes(e.target.id)) {
+          updateNoticiasResults();
+        }
+      });
+
+      document
+        .getElementById("global-search-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = document
+            .getElementById("global-search-input")
+            .value.trim();
+          if (!val) return;
+          navigate("#/noticias");
+          setTimeout(() => {
+            const notSearch = document.getElementById("not-search");
+            if (notSearch) {
+              notSearch.value = val;
+              updateNoticiasResults();
+            }
+          }, 60);
+        });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAllDropdowns();
+          document.getElementById("modal-overlay").classList.remove("open");
+        }
+      });
+
+      window.addEventListener("hashchange", renderApp);
+      window.addEventListener("DOMContentLoaded", renderApp);
+    </script>
+  </body>
+</html>

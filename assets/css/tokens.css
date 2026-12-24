@@ -1,0 +1,43 @@
+/* assets/css/tokens.css */
+:root {
+  --color-bg: #f7f6f2;
+  --color-surface: #eae5d9;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #0f172a;
+  --color-ink-muted: #334155;
+  --color-primary: #00224d;
+  --color-accent: #1d5eff;
+  --color-border: color-mix(in srgb, var(--color-ink) 14%, transparent);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", system-ui, sans-serif;
+  --space-1: clamp(0.5rem, 1vw, 0.75rem);
+  --space-2: clamp(0.75rem, 2vw, 1.25rem);
+  --space-3: clamp(1.25rem, 3vw, 2.5rem);
+  --radius-card: clamp(14px, 2vw, 22px);
+  --radius-pill: 999px;
+  --container-max: min(100% - 2 * var(--space-2), 78rem);
+  --focus-ring: 3px solid var(--color-accent);
+} /* assets/css/tokens.css */
+:root {
+  --color-bg: #f7f6f2;
+  --color-surface: #eae5d9;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #0f172a;
+  --color-ink-muted: #334155;
+  --color-primary: #00224d;
+  --color-accent: #1d5eff;
+  --color-border: color-mix(in srgb, var(--color-ink) 14%, transparent);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", system-ui, sans-serif;
+  --space-1: clamp(0.5rem, 1vw, 0.75rem);
+  --space-2: clamp(0.75rem, 2vw, 1.25rem);
+  --space-3: clamp(1.25rem, 3vw, 2.5rem);
+  --radius-card: clamp(14px, 2vw, 22px);
+  --radius-pill: 999px;
+  --container-max: min(100% - 2 * var(--space-2), 78rem);
+  --focus-ring: 3px solid var(--color-accent);
+}
