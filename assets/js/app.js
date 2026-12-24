@@ -43,6 +43,76 @@ function renderPostDetail(slug) {
 }
 
 /**
+ * Build the bento-box dashboard for the home route.
+ *
+ * @returns {HTMLElement}
+ */
+function buildHomeBentoGrid() {
+  const alertBox = createEl("aside", { class: "bento-card bento-alert" }, [
+    createEl("h2", { text: "Avisos" }),
+    createEl("p", { text: "Sin alertas activas." }),
+  ]);
+
+  const newsBox = createEl("article", { class: "bento-card bento-news" }, [
+    createEl("h2", { text: "Actualidad" }),
+    createEl("p", { text: "Últimas novedades federativas." }),
+  ]);
+
+  const rankingBox = createEl(
+    "section",
+    { class: "bento-card bento-ranking" },
+    [
+      createEl("h2", { text: "Ranking" }),
+      createEl("p", { text: "Clasificaciones vigentes." }),
+    ],
+  );
+
+  const infoBox = createEl("section", { class: "bento-card bento-info" }, [
+    createEl("h2", { text: "Información" }),
+    createEl("p", { text: "Normativa y comunicados." }),
+  ]);
+
+  const calendarBox = createEl(
+    "section",
+    { class: "bento-card bento-calendar" },
+    [
+      createEl("h2", { text: "Agenda" }),
+      createEl("p", { text: "Próximos concursos." }),
+    ],
+  );
+
+  const qaBox = createEl("section", { class: "bento-card bento-qa" }, [
+    createEl("h2", { text: "Consultas" }),
+    createEl("p", { text: "Preguntas frecuentes." }),
+  ]);
+
+  const formBox = createEl("form", { class: "bento-card bento-form" }, [
+    createEl("h2", { text: "Contacto rápido" }),
+    createEl("p", { text: "Canal directo con secretaría." }),
+  ]);
+
+  const adBox = createEl("aside", { class: "bento-card bento-ad" }, [
+    createEl("h2", { text: "Patrocinio" }),
+    createEl("p", { text: "Espacio institucional." }),
+  ]);
+
+  return createEl(
+    "section",
+    { class: "bento-grid", "aria-label": "Panel principal F.E.A." },
+    [
+      alertBox,
+      newsBox,
+      rankingBox,
+      infoBox,
+      calendarBox,
+      qaBox,
+      formBox,
+      adBox,
+    ],
+  );
+}
+
+/**
  * Build DOM nodes for the requested SPA route.
  *
  * @param {{ path: string, parts: string[] }} route
@@ -50,14 +120,7 @@ function renderPostDetail(slug) {
  */
 function buildRouteNodes(route) {
   if (route.path === "/") {
-    return [
-      createEl("section", { class: "hero-panel" }, [
-        createEl("h1", { text: "Portal Oficial FEA" }),
-        createEl("p", {
-          text: "Arquitectura mobile-first, accesible y modular.",
-        }),
-      ]),
-    ];
+    return [buildHomeBentoGrid()];
   }
 
   if (route.path === "/blog") {
