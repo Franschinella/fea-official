@@ -23,16 +23,358 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
-    <header class="site-header" role="banner">
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a class="brand" href="#/">FEA Official</a>
-        <ul class="nav-list">
-          <li><a href="#/">Inicio</a></li>
-          <li><a href="#/calendario">Calendario</a></li>
-          <li><a href="#/blog">Blog</a></li>
-          <li><a href="#/directorios">Directorios</a></li>
-        </ul>
-      </nav>
+    <header class="fea-header site-header" role="banner">
+      <div class="fea-nav-container">
+        <a href="#/" class="fea-brand brand" aria-label="Inicio F.E.A.">
+          <span class="fea-brand-mark" aria-hidden="true">F.E.A.</span>
+          <span class="fea-brand-sub">Federación Ecuestre Argentina</span>
+        </a>
+
+        <nav
+          id="fea-main-nav"
+          class="fea-nav site-nav"
+          aria-label="Navegación principal"
+        >
+          <ul class="fea-nav-list nav-list" role="menubar">
+            <li class="fea-nav-item has-submenu" role="none">
+              <button
+                type="button"
+                class="fea-nav-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="submenu-fea"
+              >
+                F. E. A.
+                <svg class="fea-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 6l4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <ul id="submenu-fea" class="fea-submenu" role="menu">
+                <li role="none">
+                  <a role="menuitem" href="#/fea/institucional"
+                    >Institucional</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/fea/historia">Historia</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/fea/miembros-oficiales"
+                    >Miembros Oficiales</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/fea/certificaciones-profesionales"
+                    >Certificaciones Profesionales</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="fea-nav-item" role="none">
+              <a role="menuitem" class="fea-nav-link" href="#/calendario"
+                >Calendario</a
+              >
+            </li>
+
+            <li class="fea-nav-item has-submenu has-megamenu" role="none">
+              <button
+                type="button"
+                class="fea-nav-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="submenu-disciplinas"
+              >
+                Disciplinas
+                <svg class="fea-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 6l4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <ul
+                id="submenu-disciplinas"
+                class="fea-submenu fea-megamenu"
+                role="menu"
+              >
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/adiestramiento"
+                    >Adiestramiento</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/atalajes">Atalajes</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/carrera">Carrera</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/concurso-completo"
+                    >Concurso Completo</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/doma-vaquera"
+                    >Doma Vaquera</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/endurance"
+                    >Endurance</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/enganches"
+                    >Enganches</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/equitacion-de-trabajo"
+                    >Equitación de Trabajo</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/para-ecuestre"
+                    >Para-Ecuestre</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/pato">Pato</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/polo">Polo</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/pony-iniciados"
+                    >Pony &amp; Iniciados</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/raid">Raid</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/reining">Reining</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/rienda">Rienda</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/salto">Salto</a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/disciplinas/volteo">Volteo</a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="fea-nav-item has-submenu" role="none">
+              <button
+                type="button"
+                class="fea-nav-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="submenu-deportistas"
+              >
+                Deportistas
+                <svg class="fea-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 6l4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <ul id="submenu-deportistas" class="fea-submenu" role="menu">
+                <li role="none">
+                  <a role="menuitem" href="#/deportistas/federados"
+                    >Federados</a
+                  >
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="#/deportistas/inscripciones"
+                    >Inscripciones</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="fea-nav-item" role="none">
+              <a role="menuitem" class="fea-nav-link" href="#/noticias"
+                >Noticias</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="fea-nav-actions">
+          <div class="fea-search-wrap">
+            <button
+              type="button"
+              class="fea-icon-btn"
+              id="fea-search-toggle"
+              aria-expanded="false"
+              aria-controls="fea-search-panel"
+              aria-label="Abrir buscador"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M20 20l-3.5-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <form
+              id="fea-search-panel"
+              class="fea-search-panel"
+              role="search"
+              hidden
+            >
+              <label for="fea-search-input" class="sr-only"
+                >Buscar en F.E.A.</label
+              >
+              <input
+                type="search"
+                id="fea-search-input"
+                class="fea-search-input"
+                placeholder="Buscar noticias, disciplinas…"
+                autocomplete="off"
+              />
+              <button
+                type="submit"
+                class="fea-search-submit"
+                aria-label="Buscar"
+              >
+                Ir
+              </button>
+            </form>
+          </div>
+
+          <div class="fea-lang-wrap">
+            <button
+              type="button"
+              class="fea-icon-btn"
+              id="fea-lang-toggle"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="fea-lang-menu"
+              aria-label="Seleccionar idioma"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+              </svg>
+            </button>
+            <ul id="fea-lang-menu" class="fea-lang-menu" role="menu" hidden>
+              <li role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-lang="es"
+                  aria-current="true"
+                >
+                  ES · Español
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" role="menuitem" data-lang="en">
+                  EN · English
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="#/login"
+            class="fea-icon-btn"
+            aria-label="Iniciar sesión"
+            title="Iniciar sesión"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M4 20a8 8 0 0 1 16 0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="fea-icon-btn fea-burger"
+            id="fea-burger-btn"
+            aria-expanded="false"
+            aria-controls="fea-main-nav"
+            aria-label="Abrir menú de navegación"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
     <main id="main-content" tabindex="-1"></main>
     <footer class="site-footer" role="contentinfo">
