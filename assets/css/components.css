@@ -146,8 +146,14 @@
 .fea-nav.site-nav {
   display: none;
   position: fixed;
-  inset: var(--fea-header-h) 0 0 0;
+  top: var(--fea-header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
+  height: calc(100dvh - var(--fea-header-h));
+  max-height: calc(100dvh - var(--fea-header-h));
+  min-height: 0;
   margin-inline: 0;
   padding: 1rem;
   flex-direction: column;
@@ -157,7 +163,7 @@
   background: var(--fea-surface);
   border-top: 1px solid var(--fea-border);
   overflow-y: auto;
-  z-index: 999;
+  z-index: 1100;
 }
 
 .fea-nav.site-nav.is-open {
@@ -408,8 +414,13 @@
   .fea-nav.site-nav {
     display: flex;
     position: static;
-    inset: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
     width: auto;
+    height: auto;
+    max-height: none;
     margin-inline: 0;
     padding: 0;
     flex-direction: row;
@@ -418,6 +429,7 @@
     background: transparent;
     border-top: 0;
     overflow: visible;
+    z-index: auto;
   }
 
   .fea-nav-list.nav-list {
